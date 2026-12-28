@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive BMI calculator for children (ages 2-19) and adults, using official CDC LMS growth chart data.">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- ===================== Header ===================== -->
+    <header class="page-header">
+      <div class="brand-icon" aria-hidden="true">
+        <!-- Heartbeat / health icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h4l2.2-5.5L13.5 18l2.3-6H21"/>
+        </svg>
+      </div>
+      <div>
+        <h1>BMI Calculator</h1>
+        <p class="tagline">Body Mass Index &amp; growth percentile assessment for ages 2 and above</p>
+      </div>
+    </header>
+
+    <!-- ===================== Two-column main layout ===================== -->
+    <main class="dashboard">
+      <!-- --------------------- Left: Input form card --------------------- -->
+      <section class="card form-card" aria-labelledby="form-title">
+        <div class="card-header">
+          <h2 id="form-title">Your Details</h2>
+          <p>Enter your measurements to see your BMI and growth chart results.</p>
+        </div>
+
+        <form id="bmi-form" novalidate>
+          <!-- Age -->
+          <div class="field">
+            <label for="age">Age</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="17" rx="2"/>
+                  <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+              </span>
+              <input type="number" id="age" name="age" inputmode="decimal" step="0.1" min="2" max="120"
+                     placeholder="e.g. 18 or 9.5" aria-describedby="age-error" autocomplete="off">
+              <span class="input-unit">years</span>
+            </div>
+            <p class="field-error" id="age-error" role="alert"></p>
+          </div>
+
+          <!-- Gender -->
+          <fieldset class="field gender-field">
+            <legend>Gender</legend>
+            <div class="gender-options" role="radiogroup" aria-describedby="gender-error">
+              <label class="gender-btn" for="gender-male">
+                <input type="radio" id="gender-male" name="gender" value="male">
+                <span class="gender-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10" cy="14" r="5.5"/>
+                    <path d="M14.2 9.8 20 4M15 4h5v5"/>
+                  </svg>
+                </span>
+                <span class="gender-label">Male</span>
+              </label>
+
+              <label class="gender-btn" for="gender-female">
+                <input type="radio" id="gender-female" name="gender" value="female">
+                <span class="gender-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="9" r="5.5"/>
+                    <path d="M12 14.5V21M9 18h6"/>
+                  </svg>
+                </span>
+                <span class="gender-label">Female</span>
+              </label>
+            </div>
+            <p class="field-error" id="gender-error" role="alert"></p>
+          </fieldset>
+
+          <!-- Height -->
+          <div class="field">
+            <label for="height">Height</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18M4 6h16M4 18h16M7 9l2-3 2 3M13 15l2 3 2-3"/>
+                </svg>
+              </span>
+              <input type="number" id="height" name="height" inputmode="decimal" step="0.1" min="50" max="250"
+                     placeholder="e.g. 161" aria-describedby="height-error" autocomplete="off">
+              <span class="input-unit">cm</span>
+            </div>
+            <p class="field-error" id="height-error" role="alert"></p>
+          </div>
+
+          <!-- Weight -->
+          <div class="field">
+            <label for="weight">Weight</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="17" rx="3"/>
+                  <path d="M8 9a4 4 0 0 1 8 0M12 13v3"/>
+                </svg>
+              </span>
+              <input type="number" id="weight" name="weight" inputmode="decimal" step="0.1" min="5" max="400"
+                     placeholder="e.g. 60" aria-describedby="weight-error" autocomplete="off">
+              <span class="input-unit">kg</span>
+            </div>
+            <p class="field-error" id="weight-error" role="alert"></p>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="calculate-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <path d="M8 6h8M8 11h1M12 11h1M16 11h1M8 15h1M12 15h1M16 15h1M8 19h8"/>
+              </svg>
+              Calculate BMI
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>
+              </svg>
+              Reset
+            </button>
+          </div>
+
+          <p class="form-hint">Ages 2&ndash;19 use CDC BMI-for-age percentiles; ages 20+ use standard adult BMI categories.</p>
+        </form>
+      </section>
+
+      <!-- --------------------- Right: Chart & results card --------------------- -->
+      <section class="card results-card" aria-labelledby="results-title">
+        <div class="card-header">
+          <h2 id="results-title">BMI Assessment</h2>
+          <p id="results-subtitle">Your speedometer and detailed results will appear here.</p>
+        </div>
+
+        <!-- Placeholder shown before calculation -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20.5s-7.5-4.6-7.5-10a4.5 4.5 0 0 1 7.5-3.4A4.5 4.5 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10Z"/>
+              <path d="M7.5 12.5h2l1.2-2.5 1.8 4.5 1.2-2h2.8"/>
+            </svg>
+          </div>
+          <p>Fill in your details and click <strong>Calculate BMI</strong> to view your results.</p>
+        </div>
+
+        <!-- Hidden until a valid calculation succeeds -->
+        <div class="result-content is-hidden" id="result-content" aria-live="polite">
+          <!-- Semicircular speedometer chart -->
+          <div class="speedometer-wrap">
+            <svg id="speedometer" viewBox="0 0 500 290" role="img" aria-label="BMI speedometer chart">
+              <!-- Coloured arc segments are generated in bmi.js -->
+              <g id="speedometer-arcs"></g>
+              <g id="speedometer-ticks"></g>
+              <!-- Needle rotates around the centre of the arc (250, 220) -->
+              <g id="speedometer-needle" class="needle">
+                <path d="M250 222 L243 214 L250 72 L257 214 Z" fill="#1f3245"/>
+                <circle cx="250" cy="220" r="11" fill="#1f3245"/>
+                <circle cx="250" cy="220" r="5" fill="#ffffff"/>
+              </g>
+            </svg>
+
+            <div class="speedometer-readout">
+              <div class="bmi-big" id="bmi-big">--.- <span>kg/m²</span></div>
+              <div class="category-pill" id="category-pill">--</div>
+              <p class="percentile-caption" id="percentile-caption"></p>
+            </div>
+          </div>
+
+          <!-- Colour legend -->
+          <ul class="legend" id="legend" aria-label="Speedometer colour legend"></ul>
+
+          <!-- Headline result -->
+          <div class="result-headline" id="result-headline"></div>
+
+          <!-- Detailed metrics -->
+          <dl class="metrics-grid">
+            <div class="metric">
+              <dt>BMI-for-age percentile</dt>
+              <dd id="out-bmi-percentile">&mdash;</dd>
+            </div>
+            <div class="metric">
+              <dt>BMI category</dt>
+              <dd id="out-bmi-category">&mdash;</dd>
+            </div>
+            <div class="metric">
+              <dt>Weight-for-age percentile</dt>
+              <dd id="out-weight-percentile">&mdash;</dd>
+            </div>
+            <div class="metric">
+              <dt>Height-for-age percentile</dt>
+              <dd id="out-height-percentile">&mdash;</dd>
+            </div>
+            <div class="metric">
+              <dt>Healthy BMI range</dt>
+              <dd id="out-healthy-bmi">&mdash;</dd>
+            </div>
+            <div class="metric">
+              <dt>Healthy weight for height</dt>
+              <dd id="out-healthy-weight">&mdash;</dd>
+            </div>
+            <div class="metric">
+              <dt>Ponderal Index</dt>
+              <dd id="out-ponderal-index">&mdash;</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== Disclaimer & source ===================== -->
+    <footer class="disclaimer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 11v5M12 7.5h.01"/>
+      </svg>
+      <p>
+        <strong>Note:</strong> BMI is a screening measurement and does not determine overall health.
+        It does not distinguish between muscle, bone and fat, and should be interpreted alongside other
+        clinical assessments. Growth percentiles for ages 2&ndash;19 are calculated from official
+        <a href="https://www.cdc.gov/growthcharts/cdc-data-files.htm" target="_blank" rel="noopener noreferrer">CDC 2000 LMS growth chart data</a>.
+      </p>
+    </footer>
+  </div>
+
+  <script src="bmi.js"></script>
+</body>
+</html>
